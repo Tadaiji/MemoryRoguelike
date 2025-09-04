@@ -4,41 +4,43 @@
 
 [node name="Node2D" type="Node2D"]
 
-[node name="Points_Label" type="RichTextLabel" parent="."]
+[node name="UI" type="CanvasGroup" parent="."]
+
+[node name="Points_Label" type="RichTextLabel" parent="UI"]
 offset_right = 261.0
 offset_bottom = 25.0
 text = "Points: 0 / 0"
 
-[node name="Added_Points_Label" type="RichTextLabel" parent="."]
+[node name="Added_Points_Label" type="RichTextLabel" parent="UI"]
 offset_left = 51.0
 offset_top = 25.0
 offset_right = 246.0
 offset_bottom = 50.0
 
-[node name="Round_Label" type="RichTextLabel" parent="."]
+[node name="Round_Label" type="RichTextLabel" parent="UI"]
 offset_left = 525.0
 offset_top = 2.0
 offset_right = 655.0
 offset_bottom = 42.0
 text = "Round: X / X"
 
-[node name="Game_Manager" type="Node2D" parent="."]
-position = Vector2(-86, 146)
-script = ExtResource("3_ltchj")
-
-[node name="End_Round_Button" type="Button" parent="."]
+[node name="End_Round_Button" type="Button" parent="UI"]
 offset_left = 27.0
 offset_top = 590.0
 offset_right = 152.0
 offset_bottom = 633.0
 text = "End Round"
 
-[node name="End_Level_Button" type="Button" parent="."]
+[node name="End_Level_Button" type="Button" parent="UI"]
 offset_left = 1000.0
 offset_top = 590.0
 offset_right = 1127.0
 offset_bottom = 633.0
 text = "End Level"
+
+[node name="Game_Manager" type="Node2D" parent="."]
+position = Vector2(-86, 146)
+script = ExtResource("3_ltchj")
 
 [node name="Board" type="Node" parent="."]
 
@@ -57,7 +59,7 @@ one_shot = true
 wait_time = 3.0
 one_shot = true
 
-[connection signal="button_down" from="End_Round_Button" to="Game_Manager" method="_on_end_round_button_pressed"]
-[connection signal="button_down" from="End_Level_Button" to="Game_Manager" method="_on_end_level_button_button_down"]
+[connection signal="button_down" from="UI/End_Round_Button" to="Game_Manager" method="_on_end_round_button_pressed"]
+[connection signal="button_down" from="UI/End_Level_Button" to="Game_Manager" method="_on_end_level_button_button_down"]
 [connection signal="timeout" from="Card_Flip_Timer" to="Game_Manager" method="_on_card_flip_timer_timeout"]
 [connection signal="timeout" from="Added_Points_Timer" to="Game_Manager" method="_on_added_points_timer_timeout"]

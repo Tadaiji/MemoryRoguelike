@@ -134,7 +134,7 @@ func sort_cards_on_board():
 
 func ready_board():
 	# Makes board ready for the first round 
-	if board: 
+	if board and end_round_button: 
 		end_round_button.hide()
 		current_round_counter = round_counter[round_counter_index]
 		current_round_points = round_points[round_points_index]
@@ -257,7 +257,6 @@ func _on_card_flip_timer_timeout():
 func _on_added_points_timer_timeout():
 	added_points_label.text = ""
 	points_in_round = 0
-
 
 func _on_end_level_button_button_down():
 	# Call shop scene or something 
